@@ -1,0 +1,173 @@
+from app import create_app
+from models import db, City
+
+app = create_app()
+with app.app_context():
+    if City.query.count() == 0:
+        cities = [
+            City(
+                name="Paris",
+                country="France",
+                region="Europe",
+                cost_index=4,
+                popularity_score=98,
+                description="The city of lights, fashion and romance.",
+            ),
+            City(
+                name="Tokyo",
+                country="Japan",
+                region="Asia",
+                cost_index=4,
+                popularity_score=97,
+                description="A futuristic city blending tradition and technology.",
+            ),
+            City(
+                name="Bangkok",
+                country="Thailand",
+                region="Asia",
+                cost_index=2,
+                popularity_score=90,
+                description="Vibrant street life and ornate temples.",
+            ),
+            City(
+                name="Bali",
+                country="Indonesia",
+                region="Asia",
+                cost_index=2,
+                popularity_score=92,
+                description="Tropical paradise with rice terraces and beaches.",
+            ),
+            City(
+                name="New York",
+                country="USA",
+                region="Americas",
+                cost_index=5,
+                popularity_score=99,
+                description="The city that never sleeps.",
+            ),
+            City(
+                name="Rome",
+                country="Italy",
+                region="Europe",
+                cost_index=3,
+                popularity_score=95,
+                description="Eternal city full of ancient history.",
+            ),
+            City(
+                name="Barcelona",
+                country="Spain",
+                region="Europe",
+                cost_index=3,
+                popularity_score=93,
+                description="Gaudi architecture and vibrant nightlife.",
+            ),
+            City(
+                name="Dubai",
+                country="UAE",
+                region="Middle East",
+                cost_index=5,
+                popularity_score=94,
+                description="Ultra-modern city with luxury at every corner.",
+            ),
+            City(
+                name="Singapore",
+                country="Singapore",
+                region="Asia",
+                cost_index=4,
+                popularity_score=91,
+                description="Clean, efficient city-state with great food.",
+            ),
+            City(
+                name="Amsterdam",
+                country="Netherlands",
+                region="Europe",
+                cost_index=4,
+                popularity_score=89,
+                description="Canals, museums and cycling culture.",
+            ),
+            City(
+                name="London",
+                country="UK",
+                region="Europe",
+                cost_index=5,
+                popularity_score=98,
+                description="Historic city with world-class museums.",
+            ),
+            City(
+                name="Istanbul",
+                country="Turkey",
+                region="Europe",
+                cost_index=2,
+                popularity_score=88,
+                description="Where East meets West across two continents.",
+            ),
+            City(
+                name="Prague",
+                country="Czech Republic",
+                region="Europe",
+                cost_index=2,
+                popularity_score=86,
+                description="Fairy-tale old town with gothic architecture.",
+            ),
+            City(
+                name="Sydney",
+                country="Australia",
+                region="Oceania",
+                cost_index=4,
+                popularity_score=90,
+                description="Iconic harbour city with golden beaches.",
+            ),
+            City(
+                name="Lisbon",
+                country="Portugal",
+                region="Europe",
+                cost_index=2,
+                popularity_score=85,
+                description="Hilly city with trams, tiles and fado music.",
+            ),
+            City(
+                name="Kyoto",
+                country="Japan",
+                region="Asia",
+                cost_index=3,
+                popularity_score=91,
+                description="Ancient temples, geishas and bamboo forests.",
+            ),
+            City(
+                name="Cape Town",
+                country="South Africa",
+                region="Africa",
+                cost_index=2,
+                popularity_score=84,
+                description="Stunning mountain and ocean scenery.",
+            ),
+            City(
+                name="Mexico City",
+                country="Mexico",
+                region="Americas",
+                cost_index=2,
+                popularity_score=80,
+                description="Rich culture, food and ancient ruins nearby.",
+            ),
+            City(
+                name="Mumbai",
+                country="India",
+                region="Asia",
+                cost_index=1,
+                popularity_score=79,
+                description="Bollywood, beaches and bustling bazaars.",
+            ),
+            City(
+                name="Cairo",
+                country="Egypt",
+                region="Africa",
+                cost_index=1,
+                popularity_score=82,
+                description="Home of the pyramids and ancient wonders.",
+            ),
+        ]
+        db.session.add_all(cities)
+        db.session.commit()
+        print("Seeded 20 cities.")
+    else:
+        print("Cities already seeded.")

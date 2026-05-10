@@ -1,0 +1,65 @@
+# ========================
+# PYTHON BACKEND
+# ========================
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.py[cod]
+backend/*.pyo
+backend/*.pyd
+backend/*.pyc
+
+# Virtual Environment
+backend/venv/
+backend/env/
+backend/.env/
+backend/.venv/
+
+# Environment variables
+backend/.env
+backend/.env.local
+backend/.env.production
+
+# Database
+backend/*.sqlite3
+backend/*.db
+
+# Logs
+backend/*.log
+backend/logs/
+
+# Distribution
+backend/dist/
+backend/build/
+backend/*.egg-info/
+
+# Odoo specific
+backend/.odoo/
+backend/filestore/
+
+# ========================
+# REACT FRONTEND
+# ========================
+frontend/node_modules/
+
+# Build output
+frontend/dist/
+frontend/build/
+
+# Environment variables
+frontend/.env
+frontend/.env.local
+frontend/.env.production
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ========================
+# OS & EDITOR
+# ========================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

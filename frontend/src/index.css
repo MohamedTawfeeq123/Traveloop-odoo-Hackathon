@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+  body {
+    @apply antialiased font-sans text-slate-100 bg-[#070b14];
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  .tp-glass {
+    @apply backdrop-blur-2xl bg-white/[0.08] border border-white/15 rounded-2xl shadow-2xl;
+  }
+
+  .tp-glass-strong {
+    @apply backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl shadow-xl;
+  }
+
+  .tp-input-dark {
+    @apply w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-white placeholder:text-slate-500
+           focus:border-violet-400/80 focus:ring-2 focus:ring-violet-500/30 focus:outline-none
+           transition-all duration-200;
+  }
+
+  .tp-input-light-glass {
+    @apply w-full rounded-xl bg-white/[0.07] border border-white/15 px-4 py-3 text-white placeholder:text-slate-400
+           focus:border-amber-300/60 focus:ring-2 focus:ring-amber-400/25 focus:outline-none
+           transition-all duration-200;
+  }
+
+  .tp-select-dark {
+    @apply rounded-xl bg-slate-900/75 border border-white/15 px-3 py-2.5 text-slate-100
+           focus:border-violet-400/70 focus:ring-2 focus:ring-violet-500/25 focus:outline-none transition;
+  }
+
+  .tp-card-app {
+    @apply tp-glass-strong rounded-2xl p-5 hover:border-violet-400/25 hover:bg-white/[0.12]
+           hover:shadow-[0_20px_50px_-20px_rgba(99,102,241,0.35)] transition-all duration-300 motion-safe:hover:-translate-y-1;
+  }
+
+  .tp-btn-primary {
+    @apply rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white px-5 py-2.5 font-medium
+           shadow-lg shadow-indigo-500/25 hover:from-violet-500 hover:to-indigo-500
+           transition-all duration-200 active:scale-[0.98] disabled:opacity-50 disabled:hover:translate-y-0;
+  }
+
+  .tp-page-bg {
+    @apply relative min-h-screen bg-[#070b14] text-slate-100 overflow-x-hidden;
+  }
+
+  .tp-page-glow {
+    @apply pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_100%_55%_at_50%_-8%,rgba(99,102,241,0.22),transparent_55%)] z-0;
+  }
+
+  .tp-page-accent {
+    @apply pointer-events-none fixed -top-40 -right-40 w-[480px] h-[480px] rounded-full opacity-40 blur-[100px];
+    background: linear-gradient(135deg, rgba(168,85,247,0.35), rgba(99,102,241,0.2));
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tp-panel {
+    @apply backdrop-blur-xl rounded-2xl p-5 sm:p-6 shadow-xl bg-white/10 border border-white/20;
+  }
+}
